@@ -1,0 +1,159 @@
+.auth-page {
+  min-height: 100vh;
+  /* display: grid; */
+  /* grid-template-columns: 1fr 1fr; */
+  /* border-radius: 10px; */
+}
+
+/* Left section */
+
+.auth-info {
+  background: #171717;
+  color: white;
+  padding: 50px;
+  display: flex;
+  border-radius: 10px;
+  margin-right: 50px;
+  flex-direction: column;
+}
+
+.auth-info h2 {
+  color: #facc15;
+  font-size: 25px;
+  margin-bottom: 70px;
+}
+
+.auth-info h1 {
+  font-size: 38px;
+  line-height: 1.2;
+  margin-bottom: 25px;
+}
+
+.auth-info h1 span {
+  color: #facc15;
+}
+
+.auth-info > p {
+  color: #d4d4d4;
+  line-height: 1.8;
+  max-width: 450px;
+}
+
+.features {
+  margin-top: 30px;
+}
+
+.features p {
+  margin: 18px 0;
+  color: #e5e5e5;
+}
+
+.auth-footer {
+  margin-top: 70px;
+  color: #a3a3a3;
+  font-size: 13px;
+}
+
+/* Right section */
+
+.auth-form-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  background: white;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-info {
+    padding: 35px;
+  }
+
+  .auth-info h2 {
+    margin-bottom: 30px;
+  }
+
+  .auth-info h1 {
+    font-size: 34px;
+  }
+
+  .auth-footer {
+    margin-top: 30px;
+  }
+
+  .auth-form-section {
+    padding: 30px 20px;
+  }
+}
+.auth-card {
+  width: 100%;
+  max-width: 430px;
+  animation: fadeIn 0.5s ease;
+}
+
+.auth-card h1 {
+  font-size: 36px;
+  color: #171717;
+  margin: 15px 0;
+}
+
+.auth-card h1 span {
+  color: #eab308;
+}
+.auth-info {
+  padding: 40px;
+}
+
+.auth-info h2 {
+  margin-bottom: 35px;
+  font-size: 22px;
+}
+
+.auth-info h1 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.auth-info > p {
+  font-size: 14px;
+}
+
+.features p {
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+.auth-footer {
+  margin-top: 35px;
+}
+
+.auth-form-section {
+  padding: 25px;
+}
+
+.auth-card {
+  max-width: 380px;
+}
+
+.auth-card h1 {
+  font-size: 29px;
+}
+
+.auth-card p {
+  font-size: 13px;
+}
+
+.auth-card input {
+  padding: 11px;
+  margin-bottom: 12px;
+}
+
+.auth-card label {
+  font-size: 13px;
+}
