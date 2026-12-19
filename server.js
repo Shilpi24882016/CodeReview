@@ -14,12 +14,14 @@ app.use(express.json());
 
 const authRoutes = require("./routes/authRoutes");
 const reviewRoutes = require("./routes/reviewRoutes");
+const submissionRoutes = require("./routes/submissionRoutes");
 
 console.log("authRoutes:", typeof authRoutes);
 console.log("reviewRoutes:", typeof reviewRoutes);
 
 app.use("/api/auth", authRoutes);
 app.use("/api/reviews", reviewRoutes);
+app.use("/api/submissions", submissionRoutes);
 
 app.get("/", (req, res) => {
   res.send("CodeReview Server is running!");

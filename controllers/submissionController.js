@@ -6,14 +6,12 @@ const createSubmission = async (req, res) => {
   try {
     const { title, language, description, code } = req.body;
 
-    // Check required fields
     if (!title || !language || !description || !code) {
       return res.status(400).json({
         message: "All fields are required"
       });
     }
 
-    // Create submission
     const submission = new Submission({
       title,
       language,
@@ -55,6 +53,25 @@ const getSubmissions = async (req, res) => {
   }
 };
 
+// Get my submissions
+const getMySubmissions = async (req, res) => {
+  try {
+    const submissions = await Submission.find({
+      author: req.user.id
+    }).populate("author", "name email");
+
+    res.status(200).json({
+      submissions
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to get my submissions",
+      error: error.message
+    });
+  }
+};
+
 // Get one submission by ID
 const getSubmissionById = async (req, res) => {
   try {
@@ -81,8 +98,10 @@ const getSubmissionById = async (req, res) => {
   }
 };
 
+
 module.exports = {
   createSubmission,
   getSubmissions,
+  getMySubmissions,
   getSubmissionById
 };

@@ -1,22 +1,25 @@
-
 const express = require("express");
 const router = express.Router();
 
 const {
   createSubmission,
   getSubmissions,
-  getSubmissionById
-} = require("../controllers/submission");
+  getSubmissionById,
+  getMySubmissions
+} = require("../controllers/submissionController");
 
-const authMiddleware = require("../middleware/authmiddleware");
+const authMiddleware = require("../middleware/authMiddleware");
 
-// Create a new submission
+// Create submission
 router.post("/", authMiddleware, createSubmission);
 
 // Get all submissions
 router.get("/", authMiddleware, getSubmissions);
 
-// Get one submission by ID
+// Get my submissions
+router.get("/my", authMiddleware, getMySubmissions);
+
+// Get one submission
 router.get("/:submissionId", authMiddleware, getSubmissionById);
 
 module.exports = router;
