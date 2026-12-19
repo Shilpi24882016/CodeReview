@@ -8,23 +8,25 @@ dotenv.config();
 
 const app = express();
 
-// Middleware
+
 app.use(cors());
 app.use(express.json());
 
-// Routes
 const authRoutes = require("./routes/authRoutes");
+const reviewRoutes = require("./routes/reviewRoutes");
+
+console.log("authRoutes:", typeof authRoutes);
+console.log("reviewRoutes:", typeof reviewRoutes);
 
 app.use("/api/auth", authRoutes);
+app.use("/api/reviews", reviewRoutes);
 
-// Test route
 app.get("/", (req, res) => {
   res.send("CodeReview Server is running!");
 });
 
-// MongoDB connection
-mongoose
-  .connect(process.env.MONGO_URI)
+
+mongoose.connect(process.env.MONGO_URI)
   .then(() => {
     console.log("MongoDB connected successfully");
 

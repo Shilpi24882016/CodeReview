@@ -39,3 +39,5 @@ res.status(201).json({
     });
  }
 }
+
+module.exports = { registerUser }; 
